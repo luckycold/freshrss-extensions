@@ -2,10 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * Preserve per-item podcast artwork that FreshRSS/SimplePie does not currently
- * map from <itunes:image href="…"> into the standard thumbnail attribute.
- */
 final class PodcastArtworkExtension extends Minz_Extension {
 	/** @var array<string,string> */
 	private array $imagesByGuid = [];

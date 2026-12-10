@@ -1,6 +1,3 @@
-// Integration regression against the actual FreshRSS/Youlag cascade.
-// NODE_PATH=<playwright install>/node_modules node tests/banner-layout.cjs
-// FRESHRSS_URL must point to an already authorized reader (no credentials here).
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -21,7 +18,6 @@ const assert = require('node:assert/strict');
   await page.goto(process.env.FRESHRSS_URL, {waitUntil:'domcontentloaded'});
   await page.waitForSelector('.cmc-layout-toggle');
   for (const layout of ['masonry','list']) {
-   // Browser-only layout changes: do not persist user preferences via toolbar clicks.
    await page.evaluate(layout=>{window.context.extensions.compactMediaCards.layout=layout;document.querySelector('#cmc_layout').dataset.cmcLayout=layout;document.body.classList.toggle('cmc-layout-list',layout==='list');document.body.classList.toggle('cmc-layout-masonry',layout==='masonry');window.dispatchEvent(new Event('resize'));},layout);
    let baseline;
    for (const visible of [false,true,false]) {

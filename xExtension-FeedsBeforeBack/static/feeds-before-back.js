@@ -1,10 +1,6 @@
 (function () {
 	'use strict';
 
-	// A PWA cannot cancel Android/Chrome's system back gesture or make that
-	// gesture drag the feed list. The supported approach is a same-document
-	// history entry: the first back stays on this page and opens the left
-	// feeds; the next back is the real previous page.
 	if (window.__feedsBeforeBack) {
 		return;
 	}
@@ -124,8 +120,6 @@
 			handling = false;
 			return;
 		}
-		// A same-page anchor (e.g. the settings dropdown) also emits popstate.
-		// Do not consume that navigation as a back gesture.
 		if (location.hash) {
 			return;
 		}
