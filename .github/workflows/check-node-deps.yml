@@ -1,0 +1,19 @@
+name: Check Node dependencies
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  node-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Require one root jsdom lockfile
+        run: node scripts/check-node-deps.mjs

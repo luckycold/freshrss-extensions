@@ -19,6 +19,8 @@ FreshRSS 1.29+ with Youlag. Designed to sit under the OLED Black Overlay extensi
 
 ## Tests
 
+From the repository root, after `npm ci --ignore-scripts`:
+
 ```sh
-NODE_PATH=../xExtension-EntryClickSwap/node_modules node --test tests/swipe-return.test.js
+node --test xExtension-CompactMediaCards/tests/swipe-return.test.js
 ```
