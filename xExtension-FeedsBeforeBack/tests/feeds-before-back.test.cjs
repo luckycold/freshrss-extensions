@@ -66,7 +66,7 @@ test("metadata is a user extension", () => {
   assert.equal(metadata.name, "Feeds Before Back");
   assert.equal(metadata.entrypoint, "FeedsBeforeBack");
   assert.equal(metadata.type, "user");
-  assert.equal(metadata.version, "1.0.1");
+  assert.match(metadata.version, /^\d+\.\d+\.\d+$/);
 });
 
 test("narrow closed feeds arm a same-page history trap", () => {

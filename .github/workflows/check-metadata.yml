@@ -1,0 +1,26 @@
+name: Check extension metadata
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check metadata contract and version bumps
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node scripts/check-extension-metadata.mjs --base "origin/${{ github.base_ref }}"
+          else
+            node scripts/check-extension-metadata.mjs
+          fi

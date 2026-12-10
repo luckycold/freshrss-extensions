@@ -188,7 +188,7 @@ final class RssHubExtension extends Minz_Extension {
 			CURLOPT_FOLLOWLOCATION => false,
 			CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
 			CURLOPT_HTTPHEADER => ['Accept: application/json'],
-			CURLOPT_USERAGENT => 'FreshRSS-RSSHub-Radar/1.0.3',
+			CURLOPT_USERAGENT => self::userAgent(),
 			CURLOPT_WRITEFUNCTION => static function ($curlHandle, string $chunk) use (&$body, &$tooLarge): int {
 				if (strlen($body) + strlen($chunk) > self::MAX_RULES_BYTES) {
 					$tooLarge = true;
@@ -215,5 +215,13 @@ final class RssHubExtension extends Minz_Extension {
 			throw new RuntimeException('RSSHub rules endpoint returned an invalid payload.');
 		}
 		return $rules;
+	}
+
+	public static function userAgent(): string {
+		$metadata = json_decode((string) @file_get_contents(__DIR__ . '/metadata.json'), true);
+		$version = is_array($metadata) && is_string($metadata['version'] ?? null)
+			? $metadata['version']
+			: '0.0.0';
+		return 'FreshRSS-RSSHub-Radar/' . $version;
 	}
 }
