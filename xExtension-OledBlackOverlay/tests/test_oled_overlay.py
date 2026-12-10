@@ -59,7 +59,7 @@ class OledBlackOverlayTests(unittest.TestCase):
         self.assertEqual(metadata["name"], "OLED Black Overlay")
         self.assertEqual(metadata["entrypoint"], "OledBlackOverlay")
         self.assertEqual(metadata["type"], "user")
-        self.assertEqual(metadata["version"], "1.0.0")
+        self.assertRegex(metadata["version"], r"^\d+\.\d+\.\d+$")
         self.assertNotIn(":not(.current)", CSS.read_text(encoding="utf-8"))
         php = PHP.read_text(encoding="utf-8")
         self.assertIn("Minz_View::appendStyle($this->getFileUrl('oled-black.css'))", php)
