@@ -81,10 +81,25 @@ function createPage(options = {}) {
   return { dom, window, card };
 }
 
-test("release metadata identifies Compact Media Cards 1.1.2", () => {
+test("release metadata identifies Compact Media Cards 1.1.3", () => {
   assert.equal(metadata.name, "Compact Media Cards");
-  assert.equal(metadata.version, "1.1.2");
+  assert.equal(metadata.version, "1.1.3");
   assert.equal(metadata.entrypoint, "CompactMediaCards");
+});
+
+test("refresh banner is reordered in place under the toolbar", () => {
+  assert.match(
+    stylesheet,
+    /main#stream:has\(> #yl_category_toolbar\) > #new-article \{[^}]*order:\s*-1/s,
+  );
+  assert.doesNotMatch(
+    script,
+    /#new-article['"`]\)\s*\.\s*(?:before|after|prepend|append|replaceWith|remove)\b/,
+  );
+  assert.doesNotMatch(
+    script,
+    /(?:insertBefore|appendChild|prepend|replaceChildren)\([\s\S]{0,80}new-article/,
+  );
 });
 
 test("loaded image dimensions drive the card aspect ratio so no contain bars remain", () => {

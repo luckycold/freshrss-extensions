@@ -127,4 +127,13 @@ $bridgeDetection = 'https://bridge.example/?action=detect&format=Atom&url=' . ra
 expectSame($directSource, RssHubUrlBuilder::unwrapRssBridgeDetectionUrl($bridgeDetection, 'https://bridge.example/'), 'unwrap RSS-Bridge detection URL');
 expectSame(null, RssHubUrlBuilder::unwrapRssBridgeDetectionUrl($bridgeDetection, 'https://other-bridge.example/'), 'do not unwrap a different bridge origin');
 
+$extensionSource = (string) file_get_contents(__DIR__ . '/../extension.php');
+if (!preg_match('/const CHECK_URL_PRIORITY_AFTER_RSS_BRIDGE = (\d+);/', $extensionSource, $priorityMatch)
+	|| (int) $priorityMatch[1] <= 0
+	|| !str_contains($extensionSource, 'self::CHECK_URL_PRIORITY_AFTER_RSS_BRIDGE)')) {
+	fwrite(STDERR, "FAIL CheckUrlBeforeAdd must run after RSS-Bridge's default priority 0\n");
+	exit(1);
+}
+fwrite(STDOUT, "PASS CheckUrlBeforeAdd runs after RSS-Bridge default priority 0\n");
+
 fwrite(STDOUT, "All tests passed.\n");

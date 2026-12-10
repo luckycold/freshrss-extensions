@@ -126,7 +126,6 @@
 		try {
 			if (typeof navigator.share === 'function'
 				&& (typeof navigator.canShare !== 'function' || navigator.canShare(data))) {
-				// Call before any await to retain the mobile browser's user activation.
 				try {
 					await navigator.share(data);
 					shareStatus(button, 'Link shared');
@@ -151,7 +150,6 @@
 	function handleShare(event) {
 		const button = event.target instanceof Element && event.target.closest('.ecs-share-button');
 		if (!button) return;
-		// Isolate all clicks from FreshRSS and card gestures, including mouseup.
 		event.stopImmediatePropagation();
 		if (event.type === 'click') {
 			event.preventDefault();

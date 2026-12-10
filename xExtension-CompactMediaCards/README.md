@@ -22,3 +22,5 @@ FreshRSS 1.29+ with Youlag. Designed to sit under the OLED Black Overlay extensi
 ```sh
 NODE_PATH=../xExtension-EntryClickSwap/node_modules node --test tests/swipe-return.test.js
 ```
+
+`tests/banner-layout.cjs` checks the same banner against a live reader. Point `FRESHRSS_URL` at an already authorized reader and run it with Playwright's `chromium` on `NODE_PATH`. It changes layout through the page context instead of clicking the toolbar, so it does not persist that preference.
