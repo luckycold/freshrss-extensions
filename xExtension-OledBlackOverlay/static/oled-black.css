@@ -1,8 +1,3 @@
-/*
- * OLED Black Overlay
- * Loaded after Mapco, Youlag, and Compact Media Cards.
- * This extension changes surfaces only; semantic accent/action colors stay intact.
- */
 
 :root {
   color-scheme: dark;
@@ -50,7 +45,6 @@ main.prompt,
   background-color: #000 !important;
 }
 
-/* Navigation and overlays retain separation with neutral, non-blue elevation. */
 .header {
   background: #000 !important;
 }
@@ -86,7 +80,6 @@ main.prompt,
   background-image: none !important;
 }
 
-/* Keep the global settings gear as quiet as the other OLED controls. */
 body.youlag-active
   header.header
   .item.configure
@@ -117,7 +110,6 @@ body.youlag-active
   background-color: var(--oled-control-surface-hover) !important;
 }
 
-/* Complete the desktop search field and magnifier as one OLED pill. */
 body.youlag-active header.header .item.search .stick {
   display: inline-flex;
   align-items: stretch;
@@ -181,7 +173,6 @@ html[dir="rtl"] body.youlag-active header.header .item.search .btn {
   border-right-width: 0 !important;
 }
 
-/* Match the phone-only search trigger to the quiet global settings gear. */
 @media (max-width: 840px) {
   body.youlag-active
     #dropdown-search-wrapper.only-mobile
@@ -212,7 +203,6 @@ html[dir="rtl"] body.youlag-active header.header .item.search .btn {
   }
 }
 
-/* Reuse Configure view's quiet OLED control surface throughout view controls. */
 body.youlag-active #yl_category_toolbar #yl_nav_menu_container_toggle,
 body.youlag-active #yl_category_toolbar #yl_nav_menu_manage_current_feed,
 body.youlag-active #yl_category_toolbar #yl_stream_category_filter_toggle,
@@ -332,8 +322,6 @@ body.youlag-active
     align-items: center;
   }
 
-  /* Youlag hides the one-tap submit on phones. Keep the remaining dropdown
-   * as one action: a checkmark with a chevron, not two apparent buttons. */
   body.youlag-active
     #yl_nav_menu_container_content
     .mark-read-menu
@@ -383,8 +371,6 @@ body.youlag-active
     height: 11px;
   }
 
-  /* This dropdown sits on the right edge of the phone toolbar. The base
-   * left-anchored 200px menu would otherwise render mostly off-screen. */
   body.youlag-active #yl_nav_menu_container_content
     .mark-read-menu #nav_menu_read > .dropdown-menu {
     left: auto !important;
@@ -434,7 +420,6 @@ body.youlag-active
   text-shadow: none !important;
 }
 
-/* Youlag feed/card surfaces. Keep favorite, unread, and action accents intact. */
 body.youlag-active:not(.reader) main#stream div.flux:not(.favorite),
 body.youlag-active:not(.reader) main#stream div.flux:not(.favorite):hover,
 body.youlag-inactive:not(.reader) main#stream div.flux:not(.favorite),
@@ -476,7 +461,6 @@ body.youlag-inactive:not(.reader)
   background-image: none !important;
 }
 
-/* Compact Media Cards: true black behind real media and in text-only fallbacks. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active),
 body:not(.reader)
   main#stream
@@ -517,7 +501,6 @@ body:not(.reader) main#stream div.flux.cmc-no-thumbnail .cmc-text-content {
   background-image: none !important;
 }
 
-/* Expanded article, reader, theater, miniplayer, tags, and split-pane surfaces. */
 #stream.reader,
 #stream.reader .flux,
 #stream.reader .flux .content,
@@ -546,7 +529,6 @@ body:not(.reader) main#stream div.flux.cmc-no-thumbnail .cmc-text-content {
   background: #101010 !important;
 }
 
-/* Mapco settings, forms, tables, and boxes should not fall back to white surfaces. */
 .box,
 .box .box-title,
 .box .box-content,
@@ -587,7 +569,6 @@ textarea:focus {
   border-color: #4a4a4a !important;
 }
 
-/* Neutral scrollbars avoid the remaining blue-black chrome. */
 * {
   scrollbar-color: #353535 #000;
 }

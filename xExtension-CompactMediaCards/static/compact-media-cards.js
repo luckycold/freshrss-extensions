@@ -140,7 +140,6 @@
 				credentials: 'same-origin',
 				redirect: 'manual',
 			}).catch(function () {
-				// Layout is already applied locally; a later reload uses the last saved server value.
 			});
 		}, 120);
 	}
@@ -526,8 +525,6 @@
 		if (!stream) {
 			return;
 		}
-		// Measure the toolbar rather than assuming one row or a mobile breakpoint.
-		// Also observe in list mode: wrapping/fonts can change its height there.
 		const toolbar = stream.querySelector(':scope > #yl_category_toolbar');
 		if (toolbar) {
 			const top = Number.parseFloat(window.getComputedStyle(toolbar).top) || 0;
@@ -662,7 +659,6 @@
 		try {
 			gesture.card.setPointerCapture(event.pointerId);
 		} catch (_) {
-			// Pointer capture is an enhancement; delegated listeners still work without it.
 		}
 		event.preventDefault();
 		event.stopPropagation();

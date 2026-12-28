@@ -10,7 +10,6 @@
 	--cmc-list-card-max-width: 48rem;
 }
 
-/* Match YouLag's category toolbar to the compact card language. */
 body.youlag-active:not(.reader) main#stream > #yl_category_toolbar {
 	box-sizing: border-box;
 	grid-column: 1 / -1;
@@ -24,8 +23,6 @@ body.youlag-active:not(.reader) main#stream > #yl_category_toolbar {
 	box-shadow: 0 1px 0 rgb(255 255 255 / 5%), 0 7px 18px rgb(0 0 0 / 16%);
 }
 
-/* Keep the native refresh link below the responsive sticky toolbar, without
- * moving its DOM node (FreshRSS/Youlag use its sibling relationships). */
 body.youlag-active:not(.reader) main#stream:has(> #yl_category_toolbar) > #new-article {
 	order: -1;
 	top: calc(var(--cmc-toolbar-bottom, 0px) + 8px);
@@ -42,7 +39,6 @@ body.youlag-active:not(.reader) main#stream > form {
 	min-width: 0;
 }
 
-/* Compact mixed-height cards without changing FreshRSS's DOM/source order. */
 body.youlag-active:not(.reader) main#stream.cmc-masonry-active {
 	display: grid;
 	grid-auto-flow: row dense;
@@ -50,7 +46,6 @@ body.youlag-active:not(.reader) main#stream.cmc-masonry-active {
 	align-items: start;
 }
 
-/* Linear list: the same compact cards, one column, source order preserved. */
 body.youlag-active:not(.reader):has(#cmc_layout[data-cmc-layout="list"]) main#stream,
 body.youlag-active.cmc-layout-list:not(.reader) main#stream {
 	display: grid !important;
@@ -207,7 +202,6 @@ body.youlag-active:not(.reader) main#stream > #yl_category_toolbar #yl_nav_menu_
 	}
 }
 
-/* Keep the extension inert in FreshRSS reader mode and on an expanded entry. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) {
 	--cmc-drag-x: 0px;
 	--cmc-swipe-progress: 0;
@@ -245,14 +239,12 @@ body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active)::after {
 	pointer-events: none;
 }
 
-/* Dragging right reveals the favorite action on the left. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active)::before {
 	content: "";
 	justify-content: flex-start;
 	background: linear-gradient(90deg, var(--cmc-right-action-color), var(--cmc-right-action-dark));
 }
 
-/* Dragging left reveals the configured action on the right. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active)::after {
 	content: "";
 	justify-content: flex-end;
@@ -264,7 +256,6 @@ body:not(.reader) main#stream div.flux.cmc-swipe-left::after {
 	opacity: var(--cmc-swipe-progress);
 }
 
-/* The action itself rises and fades in as horizontal drag progress increases. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .cmc-swipe-indicator {
 	position: absolute;
 	top: 50%;
@@ -334,7 +325,6 @@ body:not(.reader) main#stream div.flux.cmc-dragging > .cmc-swipe-indicator .cmc-
 	display: none;
 }
 
-/* Show the intended favorite state immediately while FreshRSS saves it. */
 body:not(.reader) main#stream div.flux.cmc-favorite-pending > .flux_header a.bookmark {
 	position: relative !important;
 }
@@ -382,7 +372,6 @@ body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_head
 	will-change: transform;
 }
 
-/* Fade metadata into the media instead of reserving an opaque footer row. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header::after {
 	content: "";
 	position: absolute;
@@ -404,7 +393,6 @@ body:not(.reader) main#stream div.flux.cmc-settling > .flux_header {
 	transition-timing-function: cubic-bezier(0.3, 0.8, 0.35, 1);
 }
 
-/* The thumbnail and the title share a grid cell, creating the image overlay. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > .item.thumbnail {
 	position: relative !important;
 	grid-column: 1 / -1;
@@ -448,7 +436,6 @@ body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_head
 	object-position: center !important;
 }
 
-/* display:contents lets the title and date occupy separate card grid cells. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > .item.titleAuthorSummaryDate {
 	display: contents !important;
 }
@@ -497,7 +484,6 @@ body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) .item.titleA
 	display: none !important;
 }
 
-/* Text-first fallback for entries whose thumbnail slot is empty or failed. */
 body:not(.reader) main#stream div.flux.cmc-no-thumbnail.cmc-swipe-ready:not(.active) > .flux_header {
 	grid-template-rows: auto;
 }
@@ -602,7 +588,6 @@ body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) .item.titleA
 	white-space: nowrap;
 }
 
-/* Metadata shares the media row: favorite, favicon/feed name, then date. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.manage:has(a.bookmark) {
 	position: relative !important;
 	z-index: 12;
@@ -704,7 +689,6 @@ body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_head
 	overflow: hidden;
 }
 
-/* Keep read and inline-reader actions as small image overlays instead of a toolbar row. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.manage:has(a.read),
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.link {
 	position: absolute !important;
@@ -759,15 +743,12 @@ body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_head
 	opacity: 1;
 }
 
-/* Hide gesture-replaced or disabled card-row controls; expanded entries retain them. */
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.manage:has(a.karakeepButton),
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.labels,
 body:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.share {
 	display: none !important;
 }
 
-/* Fine-pointer desktops keep Favorite as a bottom-left button and move
-   Karakeep into the top-right overlay cluster. */
 body.cmc-desktop-controls:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header {
 	grid-template-columns: 48px minmax(0, 1fr) auto;
 }
@@ -868,7 +849,6 @@ body.cmc-desktop-controls:not(.reader) main#stream div.flux.cmc-swipe-ready:not(
 	opacity: 1;
 }
 
-/* Desktop top-right actions stay out of the way until the card is hovered or focused. */
 body.cmc-desktop-controls:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.manage:has(a.read),
 body.cmc-desktop-controls:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.link,
 body.cmc-desktop-controls:not(.reader) main#stream div.flux.cmc-swipe-ready:not(.active) > .flux_header > li.item.manage:has(a.karakeepButton) {

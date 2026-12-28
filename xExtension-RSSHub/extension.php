@@ -8,12 +8,11 @@ require_once __DIR__ . '/lib/RssHubUrlBuilder.php';
 final class RssHubExtension extends Minz_Extension {
 	private const CACHE_TTL_SECONDS = 21600;
 	private const MAX_RULES_BYTES = 5242880;
+	private const CHECK_URL_PRIORITY_AFTER_RSS_BRIDGE = 20;
 
 	#[\Override]
 	public function init(): void {
-		// Run after RSS-Bridge (default priority 0), unwrap its detect URL, and
-		// restore valid direct feeds before choosing RSSHub or the bridge fallback.
-		$this->registerHook(Minz_HookType::CheckUrlBeforeAdd, [self::class, 'detect'], 20);
+		$this->registerHook(Minz_HookType::CheckUrlBeforeAdd, [self::class, 'detect'], self::CHECK_URL_PRIORITY_AFTER_RSS_BRIDGE);
 	}
 
 	#[\Override]
@@ -64,8 +63,6 @@ final class RssHubExtension extends Minz_Extension {
 			$url = $sourceUrl;
 		}
 
-		// RSS-Bridge may detect even an already-valid feed. Restore the original
-		// URL before any RSSHub configuration or conversion is considered.
 		if ($sourceUrl !== null && self::isDirectFeed($url)) {
 			return $url;
 		}
@@ -99,9 +96,6 @@ final class RssHubExtension extends Minz_Extension {
 		if (!(bool) ($conf->rsshub_radar_auto_detect ?? true)) {
 			return $fallbackUrl;
 		}
-		// FreshRSS must get first choice when the submitted URL is already a
-		// parseable feed. Disable SimplePie's HTML autodiscovery for this probe so
-		// ordinary webpages can still be converted through RSSHub Radar.
 		if (self::isDirectFeed($url)) {
 			return $url;
 		}
@@ -113,8 +107,6 @@ final class RssHubExtension extends Minz_Extension {
 				return $builder->routeUrl($routes[0]);
 			}
 		} catch (Throwable $error) {
-			// Feed addition must fail open: FreshRSS can still discover a native feed,
-			// and the existing RSS-Bridge extension can still handle the URL.
 			Minz_Log::warning('RSSHub Radar detection failed; preserving the original URL.');
 		}
 		return $fallbackUrl;
