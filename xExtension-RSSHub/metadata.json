@@ -2,7 +2,7 @@
   "name": "RSSHub Radar",
   "author": "luckycold",
   "description": "Convert supported website URLs into feeds through a configured RSSHub instance using RSSHub Radar rules.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "RssHub",
   "type": "system"
 }

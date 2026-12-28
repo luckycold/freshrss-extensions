@@ -2,13 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * A small, dependency-free matcher for RSSHub Radar's JSON rule format.
- *
- * It intentionally supports the serialisable rule subset exposed by
- * /api/radar/rules: static targets, named path parameters, optional path
- * parameters, regex constraints, wildcards, and simple query parameters.
- */
 final class RssHubRadarMatcher {
 	/** @param array<string,mixed> $rules */
 	public function __construct(private readonly array $rules) {
