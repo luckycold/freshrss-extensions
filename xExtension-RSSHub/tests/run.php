@@ -136,4 +136,14 @@ if (!preg_match('/const CHECK_URL_PRIORITY_AFTER_RSS_BRIDGE = (\d+);/', $extensi
 }
 fwrite(STDOUT, "PASS CheckUrlBeforeAdd runs after RSS-Bridge default priority 0\n");
 
+if (!class_exists('Minz_Extension')) {
+	class Minz_Extension {
+		public function init(): void {}
+		public function handleConfigureAction(): void {}
+	}
+}
+require_once __DIR__ . '/../extension.php';
+$metadata = json_decode((string) file_get_contents(__DIR__ . '/../metadata.json'), true, 16, JSON_THROW_ON_ERROR);
+expectSame('FreshRSS-RSSHub-Radar/' . $metadata['version'], RssHubExtension::userAgent(), 'User-Agent version matches metadata.json');
+
 fwrite(STDOUT, "All tests passed.\n");
