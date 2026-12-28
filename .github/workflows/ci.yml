@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
+      - name: Reject comments that restate extension code
+        run: node scripts/check-comments.mjs
+
+      - name: Check metadata contract and version bumps
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node scripts/check-extension-metadata.mjs --base "origin/${{ github.base_ref }}"
+          else
+            node scripts/check-extension-metadata.mjs
+          fi
+
+      - name: Require one root jsdom lockfile
+        run: node scripts/check-node-deps.mjs
+
+      - name: Reject a hardcoded FreshRSS path or account
+        run: node scripts/check-install-binding.mjs
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Entry Click Swap and Feeds Before Back tests
+        run: npm test
+
+      - name: PHP syntax
+        run: |
+          set -euo pipefail
+          find . -path './node_modules' -prune -o -name '*.php' -print0 |
+            xargs -0 -n1 php -l
+
+      - name: PHP unit tests
+        run: |
+          php xExtension-RSSHub/tests/run.php
+          php xExtension-RetryAfterManager/tests/run.php
+
+      - name: Chromium for layout tests
+        run: |
+          set -euo pipefail
+          if ! command -v chromium >/dev/null 2>&1; then
+            if command -v chromium-browser >/dev/null 2>&1; then
+              sudo ln -sfn "$(command -v chromium-browser)" /usr/local/bin/chromium
+            elif command -v google-chrome >/dev/null 2>&1; then
+              sudo ln -sfn "$(command -v google-chrome)" /usr/local/bin/chromium
+            else
+              echo "chromium is required for layout tests" >&2
+              exit 1
+            fi
+          fi
+          command -v chromium
+          chromium --version
+
+      - name: FreshRSS and Youlag assets for layout fixtures
+        run: |
+          set -euo pipefail
+          cache=/config/.hermes/cache
+          work="$(mktemp -d)"
+          curl -fsSL -o "$work/freshrss.tar.gz" \
+            https://github.com/FreshRSS/FreshRSS/archive/refs/tags/1.29.1.tar.gz
+          curl -fsSL -o "$work/youlag.zip" \
+            https://github.com/civilblur/youlag/releases/download/v4.4.2/youlag-4.4.2.zip
+          tar -xzf "$work/freshrss.tar.gz" -C "$work"
+          unzip -q "$work/youlag.zip" -d "$work"
+          sudo mkdir -p "$cache/freshrss-upstreams-20260821-153249/youlag" \
+            "$cache/freshrss-live-extensions-20260821"
+          sudo rm -rf "$cache/FreshRSS-1.29.1"
+          sudo cp -a "$work/FreshRSS-1.29.1" "$cache/FreshRSS-1.29.1"
+          sudo cp -a "$work/xExtension-Youlag" \
+            "$cache/freshrss-live-extensions-20260821/xExtension-Youlag"
+          sudo cp -a "$work/xExtension-Youlag/static" \
+            "$cache/freshrss-upstreams-20260821-153249/youlag/static"
+          sudo ln -sfn "$GITHUB_WORKSPACE/xExtension-OledBlackOverlay" \
+            "$cache/xExtension-OledBlackOverlay"
+          sudo ln -sfn "$GITHUB_WORKSPACE/xExtension-CompactMediaCards" \
+            "$cache/freshrss-live-extensions-20260821/xExtension-CompactMediaCards"
+
+      - name: Compact Media Cards tests
+        run: node --test xExtension-CompactMediaCards/tests/swipe-return.test.js
+
+      - name: OLED Black Overlay tests
+        run: python3 -m unittest discover -s xExtension-OledBlackOverlay/tests -v
