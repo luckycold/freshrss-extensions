@@ -32,8 +32,8 @@ npm ci --ignore-scripts
 npm test
 ```
 
-The PHP bootstrap test is intended to run inside a FreshRSS container:
+The PHP bootstrap test loads a FreshRSS checkout. Point it at that checkout and account:
 
 ```sh
-php tests/extension-load.php
+FRESHRSS_PATH=/path/to/FreshRSS FRESHRSS_USER=your-account php tests/extension-load.php
 ```

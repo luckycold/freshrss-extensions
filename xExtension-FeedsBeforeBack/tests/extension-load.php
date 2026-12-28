@@ -2,8 +2,19 @@
 
 declare(strict_types=1);
 
-require '/var/www/FreshRSS/cli/_cli.php';
-cliInitUser('lucky');
+$freshRss = getenv('FRESHRSS_PATH');
+if (!is_string($freshRss) || $freshRss === '' || !is_file($freshRss . '/cli/_cli.php')) {
+	fwrite(STDERR, "FAIL set FRESHRSS_PATH to a FreshRSS checkout (cli/_cli.php was not found)\n");
+	exit(1);
+}
+require $freshRss . '/cli/_cli.php';
+
+$user = getenv('FRESHRSS_USER');
+if (!is_string($user) || $user === '') {
+	fwrite(STDERR, "FAIL set FRESHRSS_USER to the FreshRSS account these tests should load\n");
+	exit(1);
+}
+cliInitUser($user);
 $root = dirname(__DIR__);
 if (!is_file($root . '/extension.php') || !is_file($root . '/metadata.json')) {
 	fwrite(STDERR, "FAIL extension bootstrap files are missing\n");
