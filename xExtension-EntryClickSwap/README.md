@@ -25,8 +25,10 @@ Only `http:` and `https:` original-entry links are opened. New tabs use `noopene
 
 ## Tests
 
+From the repository root:
+
 ```sh
-npm install --ignore-scripts
+npm ci --ignore-scripts
 npm test
 ```
 
